@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Chosen Palette: Calm Harmony (Stone, Amber, Earthy Green, Calming Blue) -->
+    <!-- Application Structure Plan: A thematic, single-page scrolling application designed to guide the user through a learning journey: understanding the problem, discovering the solution (Biopori), exploring its benefits, learning the process, and seeing the potential impact. This narrative structure is more engaging than a simple report and is designed to lead the user towards a final call to action, fostering empowerment and encouraging participation. -->
+    <!-- Visualization & Content Choices: Problem -> Inform -> Icon+Text -> Simple & Clear -> HTML/CSS. Benefits -> Compare -> 2-Column Layout -> Direct Comparison -> HTML/CSS. How-To -> Organize/Instruct -> Interactive Stepper -> Breaks down complex process -> JS. Impact -> Change/Inform -> Interactive Bar Chart -> Quantifies benefit, adds "wow" factor -> Chart.js. This structure avoids static presentation and uses interaction to enhance understanding at key points. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <title>Aplikasi Interaktif Biopori BINTANG</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .chart-container { position: relative; width: 100%; max-width: 600px; margin-left: auto; margin-right: auto; height: 300px; max-height: 400px; } 
+        @media (min-width: 768px) { .chart-container { height: 350px; } }
+    </style>
+</head>
+<body class="bg-stone-50 text-gray-800">
+
+    <header id="header" class="bg-white/80 backdrop-blur-md sticky top-0 z-50 shadow-sm">
+        <nav class="container mx-auto px-6 py-3 flex justify-between items-center">
+            <div class="text-xl font-bold text-blue-800">
+                BINTANG ⭐️
+            </div>
+            <div class="hidden md:flex space-x-6 items-center">
+                <a href="#masalah" class="text-gray-600 hover:text-blue-600 transition">Masalah</a>
+                <a href="#solusi" class="text-gray-600 hover:text-blue-600 transition">Solusi</a>
+                <a href="#manfaat" class="text-gray-600 hover:text-blue-600 transition">Manfaat</a>
+                <a href="#cara-membuat" class="text-gray-600 hover:text-blue-600 transition">Cara Membuat</a>
+                <a href="#dampak" class="text-gray-600 hover:text-blue-600 transition">Lihat Dampak</a>
+            </div>
+            <a href="#aksi" class="bg-blue-600 text-white px-4 py-2 rounded-full hover:bg-blue-700 transition hidden md:block">Mulai Aksi</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="hero" class="relative min-h-[60vh] flex items-center justify-center text-center text-white py-20 px-6" style="background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://placehold.co/1200x800/a3be8c/ffffff?text=Lahan+Kering+Kupang') no-repeat center center; background-size: cover;">
+            <div class="max-w-3xl">
+                <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight">Gerakan "BINTANG"</h1>
+                <p class="text-lg md:text-2xl mt-4 font-light">Biopori untuk Lingkungan Tangkas Kupang</p>
+                <p class="mt-6 max-w-2xl mx-auto">Sebuah gerakan sederhana untuk menabung air dan mengelola sampah di lahan kering, dimulai dari pekarangan rumah kita.</p>
+                <a href="#masalah" class="mt-8 inline-block bg-amber-500 text-gray-900 px-8 py-3 rounded-full text-lg font-semibold hover:bg-amber-600 transition">Pelajari Lebih Lanjut</a>
+            </div>
+        </section>
+
+        <section id="masalah" class="py-20 bg-white">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Tantangan Air di Tanah Kupang</h2>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto mb-12">Kita semua merasakan dampaknya. Saat hujan, air terbuang. Saat kemarau, air menghilang.</p>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="bg-stone-100 p-8 rounded-xl shadow-md">
+                        <p class="text-5xl mb-4">☀️</p>
+                        <h3 class="text-xl font-semibold mb-2">Kekeringan Mengancam</h3>
+                        <p>Musim kemarau yang panjang membuat sumur menyusut dan tanah menjadi kering kerontang, mengancam kebutuhan air bersih kita.</p>
+                    </div>
+                    <div class="bg-stone-100 p-8 rounded-xl shadow-md">
+                        <p class="text-5xl mb-4">💧</p>
+                        <h3 class="text-xl font-semibold mb-2">Air Hujan Terbuang</h3>
+                        <p>Tanah yang padat dan tertutup semen membuat air hujan yang berharga hanya mengalir deras ke laut, tidak sempat meresap.</p>
+                    </div>
+                    <div class="bg-stone-100 p-8 rounded-xl shadow-md">
+                        <p class="text-5xl mb-4">📉</p>
+                        <h3 class="text-xl font-semibold mb-2">Cadangan Air Menipis</h3>
+                        <p>Karena air tidak meresap, "tabungan" air di dalam tanah tidak terisi kembali, membuat kita semakin rentan setiap tahunnya.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="solusi" class="py-20">
+            <div class="container mx-auto px-6">
+                <div class="text-center">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">Solusi Cerdas: Lubang Resapan Biopori</h2>
+                    <p class="text-lg text-gray-600 max-w-3xl mx-auto mb-12">Sebuah "lubang tabungan air" sederhana yang menciptakan jalan tol bagi air hujan untuk masuk ke dalam tanah dan mengundang kehidupan.</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-lg flex flex-col md:flex-row items-center gap-8">
+                    <div class="w-full md:w-1/2">
+                        <div class="bg-stone-100 p-4 rounded-lg border">
+                            <h3 class="font-semibold text-center mb-2">Anatomi Lubang Biopori</h3>
+                            <div class="relative h-80 bg-amber-900/80 rounded-lg p-4 flex justify-center items-end">
+                                <div class="absolute top-0 w-full h-16 bg-green-200 rounded-t-lg flex items-center justify-center">
+                                    <p class="text-green-800 font-medium">Permukaan Tanah</p>
+                                </div>
+                                <div class="w-24 h-64 bg-gray-300 border-2 border-gray-500 rounded-t-md relative flex flex-col items-center pt-8">
+                                    <div class="w-full h-full bg-green-800/50 flex flex-col justify-around p-2">
+                                        <p class="text-xs text-white text-center">Sampah Organik</p>
+                                        <p class="text-3xl text-white self-center animate-bounce">↓</p>
+                                    </div>
+                                </div>
+                                <div class="absolute top-16 left-1/2 -translate-x-1/2 text-center">
+                                    <p class="text-blue-600 font-bold">AIR HUJAN</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="w-full md:w-1/2">
+                        <h3 class="text-2xl font-bold mb-4">Bagaimana Cara Kerjanya?</h3>
+                        <ul class="space-y-4">
+                            <li class="flex items-start">
+                                <p class="text-blue-600 font-bold text-2xl mr-4">1.</p>
+                                <div>
+                                    <h4 class="font-semibold">Menangkap Air Hujan</h4>
+                                    <p class="text-gray-600">Lubang ini berfungsi sebagai corong, menangkap air hujan yang mengalir di permukaan dan mengarahkannya langsung ke dalam tanah.</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <p class="text-blue-600 font-bold text-2xl mr-4">2.</p>
+                                <div>
+                                    <h4 class="font-semibold">Mengundang Cacing & Mikroba</h4>
+                                    <p class="text-gray-600">Sampah organik di dalamnya menjadi "makanan" bagi cacing dan organisme tanah. Mereka akan datang dan membuat terowongan-terowongan kecil (pori-pori), yang membuat tanah semakin gembur dan daya serapnya meningkat drastis.</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="manfaat" class="py-20 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-12">Dua Manfaat Hebat dalam Satu Lubang</h2>
+                </div>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="bg-blue-50 p-8 rounded-2xl border-2 border-blue-200">
+                        <h3 class="text-2xl font-bold text-blue-800 mb-4">💧 Manfaat Air</h3>
+                        <ul class="space-y-3 list-disc list-inside text-gray-700">
+                            <li><b>Mencegah Kekeringan:</b> Mengisi kembali "tabungan" air tanah kita.</li>
+                            <li><b>Mengurangi Genangan:</b> Menyerap air hujan dengan cepat saat badai.</li>
+                            <li><b>Menjaga Kesuburan:</b> Menjaga kelembapan tanah agar tanaman tumbuh subur.</li>
+                        </ul>
+                    </div>
+                    <div class="bg-green-50 p-8 rounded-2xl border-2 border-green-200">
+                        <h3 class="text-2xl font-bold text-green-800 mb-4">♻️ Manfaat Sampah Organik</h3>
+                        <ul class="space-y-3 list-disc list-inside text-gray-700">
+                            <li><b>Komposter Alami:</b> Mengubah sisa dapur menjadi pupuk kompos gratis.</li>
+                            <li><b>Mengurangi Sampah:</b> Lingkungan lebih bersih karena sampah organik tidak dibuang atau dibakar.</li>
+                            <li><b>Menghasilkan Pupuk:</b> Kompos hasil panen bisa digunakan untuk menyuburkan tanaman pekarangan.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="cara-membuat" class="py-20">
+            <div class="container mx-auto px-6">
+                <div class="text-center">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-12">5 Langkah Mudah Membuat Biopori</h2>
+                </div>
+                <div class="max-w-4xl mx-auto">
+                    <div id="stepper-content" class="bg-white p-8 rounded-2xl shadow-lg min-h-[250px] flex flex-col md:flex-row items-center">
+                    </div>
+                    <div id="stepper-nav" class="mt-6 flex justify-between items-center">
+                        <button id="prev-step" class="bg-gray-300 text-gray-700 px-6 py-2 rounded-full hover:bg-gray-400 transition disabled:opacity-50" disabled>Sebelumnya</button>
+                        <div id="step-dots" class="flex space-x-3"></div>
+                        <button id="next-step" class="bg-blue-600 text-white px-6 py-2 rounded-full hover:bg-blue-700 transition">Selanjutnya</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="dampak" class="py-20 bg-white">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Lihat Potensi Dampaknya!</h2>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto mb-12">Satu tindakan kecil dapat menciptakan dampak yang besar. Lihat perkiraan berapa banyak air yang bisa kita tabung bersama.</p>
+                <div class="bg-stone-100 p-8 rounded-2xl shadow-inner">
+                    <label for="biopori-slider" class="block text-lg font-semibold mb-2">Jumlah Lubang Biopori di Lingkungan Anda:</label>
+                    <input type="range" id="biopori-slider" min="1" max="100" value="10" class="w-full max-w-md mx-auto">
+                    <p class="text-2xl font-bold mt-2"><span id="slider-value">10</span> Lubang</p>
+                    <div class="chart-container mt-8">
+                        <canvas id="impactChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="aksi" class="py-20 bg-blue-800 text-white">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-3xl md:text-5xl font-extrabold">Siap Menjadi BINTANG?</h2>
+                <p class="text-lg mt-4 max-w-2xl mx-auto">Perubahan besar selalu dimulai dari satu langkah kecil. Mulailah dari pekarangan rumah kita, hari ini!</p>
+                <div class="mt-8">
+                    <a href="#header" class="bg-amber-500 text-gray-900 px-10 py-4 rounded-full text-xl font-bold hover:bg-amber-600 transition">Mulai Sekarang!</a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const steps = [
+                {
+                    title: 'Langkah 1: Tentukan Lokasi',
+                    description: 'Pilih area yang sering dialiri air hujan, seperti di dekat talang air. Beri jarak minimal 1 meter dari pondasi rumah.',
+                    emoji: '📍'
+                },
+                {
+                    title: 'Langkah 2: Mengebor Lubang',
+                    description: 'Gunakan bor tanah atau linggis untuk membuat lubang vertikal sedalam 80-100 cm. Angkat tanah galian secara berkala.',
+                    emoji: '⛏️'
+                },
+                {
+                    title: 'Langkah 3: Pasang Pipa PVC',
+                    description: 'Masukkan pipa PVC yang sudah dilubangi ke dalam lubang. Pipa ini berfungsi menahan dinding tanah agar tidak runtuh.',
+                    emoji: '🔩'
+                },
+                {
+                    title: 'Langkah 4: Perkuat Bibir Lubang',
+                    description: 'Gunakan sedikit adukan semen di sekeliling bibir pipa agar kokoh, rapi, dan awet.',
+                    emoji: '🧱'
+                },
+                {
+                    title: 'Langkah 5: Isi & Tutup',
+                    description: 'Isi lubang dengan sampah organik (daun, sisa sayur), lalu pasang tutupnya. Selamat, biopori Anda sudah jadi!',
+                    emoji: '✅'
+                }
+            ];
+
+            let currentStep = 0;
+            const stepperContent = document.getElementById('stepper-content');
+            const prevButton = document.getElementById('prev-step');
+            const nextButton = document.getElementById('next-step');
+            const stepDotsContainer = document.getElementById('step-dots');
+
+            function updateStepper() {
+                const step = steps[currentStep];
+                stepperContent.innerHTML = `
+                    <div class="w-full md:w-1/3 text-center text-8xl mb-6 md:mb-0">${step.emoji}</div>
+                    <div class="w-full md:w-2/3 md:pl-8">
+                        <h3 class="text-2xl font-bold text-blue-800">${step.title}</h3>
+                        <p class="text-lg text-gray-600 mt-2">${step.description}</p>
+                    </div>
+                `;
+                
+                prevButton.disabled = currentStep === 0;
+                nextButton.disabled = currentStep === steps.length - 1;
+                if (currentStep === steps.length - 1) {
+                    nextButton.innerText = 'Selesai';
+                } else {
+                    nextButton.innerText = 'Selanjutnya';
+                }
+                
+                updateStepDots();
+            }
+            
+            function updateStepDots() {
+                stepDotsContainer.innerHTML = '';
+                for (let i = 0; i < steps.length; i++) {
+                    const dot = document.createElement('div');
+                    dot.className = `w-3 h-3 rounded-full transition ${i === currentStep ? 'bg-blue-600 scale-125' : 'bg-gray-300'}`;
+                    stepDotsContainer.appendChild(dot);
+                }
+            }
+
+            prevButton.addEventListener('click', () => {
+                if (currentStep > 0) {
+                    currentStep--;
+                    updateStepper();
+                }
+            });
+
+            nextButton.addEventListener('click', () => {
+                if (currentStep < steps.length - 1) {
+                    currentStep++;
+                    updateStepper();
+                }
+            });
+
+            updateStepper();
+
+            const slider = document.getElementById('biopori-slider');
+            const sliderValue = document.getElementById('slider-value');
+            const ctx = document.getElementById('impactChart').getContext('2d');
+            const waterPerHole = 30; 
+
+            const impactChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Potensi Air Terserap (Liter)'],
+                    datasets: [{
+                        label: 'Liter per Hujan Deras',
+                        data: [slider.value * waterPerHole],
+                        backgroundColor: 'rgba(59, 130, 246, 0.6)',
+                        borderColor: 'rgba(59, 130, 246, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: { display: true, text: 'Jumlah Liter Air' }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return `${context.raw} liter air bisa diselamatkan.`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            slider.addEventListener('input', (event) => {
+                const value = event.target.value;
+                sliderValue.textContent = value;
+                impactChart.data.datasets[0].data[0] = value * waterPerHole;
+                impactChart.update();
+            });
+        });
+    </script>
+</body>
+</html>
